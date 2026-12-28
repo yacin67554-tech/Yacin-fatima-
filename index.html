@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف ياسين وفاطمة — باريس 2030</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #260711;
+      --bg-mid: #470e20;
+      --card: rgba(74, 15, 34, 0.92);
+      --card-soft: rgba(42, 7, 18, 0.72);
+      --gold: #dfb86d;
+      --gold-bright: #f4dca6;
+      --gold-dark: #a67c37;
+      --text: #fff7ea;
+      --muted: #ebd4b0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Amiri", Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 50% 0%, #6d1832 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* الغلاف الكامل */
+    .cover {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 36px 20px 48px;
+      background:
+        radial-gradient(circle at center, rgba(223, 184, 109, 0.14), transparent 62%),
+        linear-gradient(180deg, #2d0814 0%, #4d1024 55%, #240610 100%);
+    }
+    .cover-frame {
+      width: 100%;
+      max-width: 520px;
+      border: 1.5px solid rgba(223, 184, 109, 0.55);
+      border-radius: 28px;
+      padding: 30px 22px 34px;
+      background: rgba(34, 5, 15, 0.58);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(223, 184, 109, 0.08);
+    }
+    .ornament {
+      width: 150px;
+      height: 34px;
+      margin: 0 auto 10px;
+      color: var(--gold);
+    }
+    .basmala {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .invite-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid rgba(223, 184, 109, 0.45);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .couple {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: clamp(2.2rem, 7vw, 3.1rem);
+      line-height: 1.35;
+      color: var(--gold-bright);
+      margin: 4px 0 12px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .couple span.amp {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+    .date-city {
+      font-size: 1.22rem;
+      color: var(--text);
+      margin: 6px 0 22px;
+    }
+    .open-seal {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background:
+        radial-gradient(circle at 30% 25%, #fff0c2 0%, var(--gold) 45%, var(--gold-dark) 100%);
+      color: #2b0611;
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 0 7px rgba(223, 184, 109, 0.16);
+      transition: transform 0.25s ease;
+    }
+    .open-seal:active { transform: scale(0.95); }
+    .cover-hint {
+      margin-top: 18px;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    /* المحتوى الداخلي الطويل */
+    .invitation {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 76px;
+    }
+    .invitation.open { display: block; animation: fadeIn 0.45s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner {
+      text-align: center;
+      border: 1.5px solid rgba(223, 184, 109, 0.55);
+      border-radius: 24px;
+      padding: 28px 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(160deg, rgba(93, 20, 43, 0.92), rgba(45, 7, 18, 0.95));
+    }
+    .hero-banner h1 {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      margin: 6px 0;
+      font-size: 2.3rem;
+      color: var(--gold-bright);
+    }
+    .verse {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1.12rem;
+      margin: 10px 0 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(223, 184, 109, 0.42);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .card-title {
+      font-family: "Aref Ruqaa", "Amiri", serif;
+      color: var(--gold-bright);
+      font-size: 1.55rem;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(223, 184, 109, 0.65), transparent);
+      margin: 12px 0 18px;
+    }
+    p {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    /* العدّاد التنازلي */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .cd-box {
+      background: var(--card-soft);
+      border: 1px solid rgba(223, 184, 109, 0.38);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+    .cd-num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* برنامج الحفل */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .timeline li {
+      position: relative;
+      padding: 12px 16px 12px 12px;
+      border-right: 2px solid var(--gold);
+      margin-bottom: 12px;
+      background: var(--card-soft);
+      border-radius: 0 12px 12px 0;
+    }
+    .t-time {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .t-desc {
+      display: block;
+      color: var(--text);
+      font-size: 1.08rem;
+      margin-top: 2px;
+    }
+
+    /* أزرار الإجراءات */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn, .btn-ghost {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: "Amiri", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #290610;
+      border: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+    }
+
+    /* تأكيد الحضور */
+    .rsvp-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .rsvp-btn {
+      flex: 1 1 120px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(223, 184, 109, 0.55);
+      background: var(--card-soft);
+      color: var(--text);
+      font-family: "Amiri", serif;
+      font-size: 1.08rem;
+      cursor: pointer;
+    }
+    .rsvp-btn.active {
+      background: var(--gold);
+      color: #290610;
+      font-weight: 700;
+    }
+
+    /* دفتر التهاني */
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: var(--gold-bright);
+      font-size: 1.08rem;
+    }
+    input, textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(223, 184, 109, 0.45);
+      background: #24050f;
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: "Amiri", serif;
+      font-size: 1.08rem;
+    }
+    .wish-item {
+      background: var(--card-soft);
+      border-right: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 1.08rem;
+    }
+    .status-msg {
+      margin-top: 12px;
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      min-height: 24px;
+    }
+    .footer-actions {
+      text-align: center;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الغلاف -->
+  <section class="cover" id="cover">
+    <div class="cover-frame">
+      <svg class="ornament" viewBox="0 0 200 40" fill="none" aria-hidden="true">
+        <path d="M10 20 H72 M128 20 H190" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+        <path d="M100 6 L114 20 L100 34 L86 20 Z" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="100" cy="20" r="4" fill="currentColor" />
+      </svg>
+      <div class="basmala">بسم الله الرحمن الرحيم</div>
+      <div class="invite-tag">دعوة زفاف ملكية</div>
+      <div class="couple">
+        ياسين
+        <span class="amp">&amp;</span>
+        فاطمة
+      </div>
+      <div class="date-city">السبت 23 مارس 2030 — باريس، فرنسا</div>
+      <button class="open-seal" type="button" onclick="openInvitation()">افتح الدعوة</button>
+      <div class="cover-hint">اضغط على الختم الذهبي لفتح تفاصيل الحفل والبرنامج</div>
+    </div>
+  </section>
+
+  <!-- الدعوة الكاملة -->
+  <main class="invitation" id="invitation">
+    <header class="hero-banner">
+      <svg class="ornament" viewBox="0 0 200 40" fill="none" aria-hidden="true">
+        <path d="M10 20 H72 M128 20 H190" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+        <circle cx="100" cy="20" r="7" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <div class="basmala">بسم الله الرحمن الرحيم</div>
+      <h1>ياسين &amp; فاطمة</h1>
+      <p class="verse">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا ﴾</p>
+    </header>
+
+    <section class="card">
+      <h2 class="card-title">✦ كلمة الدعوة</h2>
+      <div class="divider"></div>
+      <p>
+        بكل مشاعر الفرح والامتنان، تتشرف عائلة <strong>ياسين</strong> وعائلة <strong>فاطمة</strong> بدعوتكم لمشاركتنا أسعد لحظات العمر، وذلك يوم <strong>السبت 23 مارس 2030</strong> في مدينة النور <strong>باريس، فرنسا</strong>.
+      </p>
+      <p>
+        حضوركم يكمّل بهجة اللقاء، ودعواتكم الصادقة هي أجمل هدية للعروسين.
+      </p>
+
+      <div class="countdown" aria-label="العد التنازلي للزفاف">
+        <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-lbl">يوم</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-lbl">ساعة</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-lbl">دقيقة</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">--</div><div class="cd-lbl">ثانية</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✦ برنامج الأمسية</h2>
+      <div class="divider"></div>
+      <ul class="timeline">
+        <li>
+          <span class="t-time">18:00 — استقبال الضيوف</span>
+          <span class="t-desc">ترحيب بالمدعوين وتقديم مشروبات الضيافة في بهو القاعة.</span>
+        </li>
+        <li>
+          <span class="t-time">19:15 — زفّة العروسين والصور التذكارية</span>
+          <span class="t-desc">دخول ياسين وفاطمة والتقاط الصور التذكارية مع العائلتين.</span>
+        </li>
+        <li>
+          <span class="t-time">20:30 — مأدبة العشاء الفاخرة</span>
+          <span class="t-desc">تقديم أطباق مختارة على شرف الحضور الكرام.</span>
+        </li>
+        <li>
+          <span class="t-time">22:00 — قطع الكيك والختام</span>
+          <span class="t-desc">لحظات الاحتفال الختامية وتبادل التهاني.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✦ الموقع والتقويم</h2>
+      <div class="divider"></div>
+      <p><strong>المدينة:</strong> باريس، فرنسا</p>
+      <p><strong>التاريخ:</strong> السبت 23 مارس 2030</p>
+      <div class="actions-grid">
+        <button class="btn" type="button" onclick="downloadICS()">إضافة إلى التقويم</button>
+        <a class="btn-ghost" href="https://maps.google.com/?q=Paris,France" target="_blank" rel="noopener noreferrer">فتح الموقع في الخرائط</a>
+        <button class="btn-ghost" type="button" onclick="shareInvite()">مشاركة الرابط</button>
+      </div>
+      <div class="status-msg" id="actionStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✦ تأكيد الحضور</h2>
+      <div class="divider"></div>
+      <p>يرجى اختيار ردكم لمساعدتنا في ترتيب المقاعد:</p>
+      <div class="rsvp-row">
+        <button class="rsvp-btn" type="button" onclick="setRSVP(this, 'سأحضر بإذن الله')">سأحضر بإذن الله</button>
+        <button class="rsvp-btn" type="button" onclick="setRSVP(this, 'ربما أحضر')">ربما أحضر</button>
+        <button class="rsvp-btn" type="button" onclick="setRSVP(this, 'أعتذر عن الحضور')">أعتذر عن الحضور</button>
+      </div>
+      <div class="status-msg" id="rsvpStatus"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">✦ دفتر التهاني</h2>
+      <div class="divider"></div>
+      <form id="wishForm">
+        <label for="guestName">الاسم الكريم</label>
+        <input id="guestName" type="text" required placeholder="اكتب اسمك هنا" />
+
+        <label for="guestWish">رسالة تهنئة لياسين وفاطمة</label>
+        <textarea id="guestWish" rows="3" required placeholder="بارك الله لكما وبارك عليكما وجمع بينكما في خير"></textarea>
+
+        <div class="actions-grid">
+          <button class="btn" type="submit">إرسال التهنئة</button>
+        </div>
+      </form>
+      <div id="wishList"></div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="btn-ghost" type="button" onclick="closeInvitation()">العودة إلى الغلاف</button>
+    </div>
+  </main>
+
+  <script>
+    function openInvitation() {
+      document.getElementById("cover").style.display = "none";
+      const inv = document.getElementById("invitation");
+      inv.classList.add("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeInvitation() {
+      document.getElementById("invitation").classList.remove("open");
+      document.getElementById("cover").style.display = "flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateCountdown() {
+      const target = new Date("2030-03-23T18:00:00+01:00").getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById("cdDays").textContent = "0";
+        document.getElementById("cdHours").textContent = "0";
+        document.getElementById("cdMins").textContent = "0";
+        document.getElementById("cdSecs").textContent = "0";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("cdDays").textContent = String(d);
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function downloadICS() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "DTSTART:20300323T170000Z",
+        "DTEND:20300323T223000Z",
+        "SUMMARY:حفل زفاف ياسين وفاطمة",
+        "LOCATION:باريس، فرنسا",
+        "DESCRIPTION:الاستقبال 18:00 - العشاء 20:30",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "yassine-fatima-2030.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById("actionStatus").textContent = "تم تجهيز ملف التقويم.";
+    }
+
+    async function shareInvite() {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "دعوة زفاف ياسين وفاطمة", url });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        document.getElementById("actionStatus").textContent = "تم نسخ رابط الدعوة.";
+      }
+    }
+
+    function setRSVP(btn, label) {
+      document.querySelectorAll(".rsvp-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("rsvpStatus").textContent = "تم تسجيل ردك: " + label;
+    }
+
+    document.getElementById("wishForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const wish = document.getElementById("guestWish").value.trim();
+      if (!name || !wish) return;
+      const div = document.createElement("div");
+      div.className = "wish-item";
+      div.innerHTML = "<strong>" + name + ":</strong> " + wish;
+      document.getElementById("wishList").prepend(div);
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
