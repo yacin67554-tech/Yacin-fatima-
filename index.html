@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة زفاف ياسين وفاطمة</title>
+
+  <!-- وسوم المعاينة عند إرسال الرابط -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="دعوة زفاف ياسين وفاطمة" />
+  <meta property="og:description" content="السبت 23 مارس 2030 • باريس، فرنسا" />
+  <meta property="og:url" content="https://yacin67554-tech.github.io/Yacin-fatima-/" />
+  <meta property="og:image" content="https://yacin67554-tech.github.io/Yacin-fatima-/cover.jpg" />
+
+  <style>
+    :root {
+      --bg: #110f0d;
+      --card: #1b1714;
+      --gold: #d8b982;
+      --text: #f6efe4;
+      --muted: #cbbfa9;
+      --border: rgba(216, 185, 130, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #241e18, var(--bg) 70%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.7;
+    }
+
+    /* غلاف الدخول */
+    #wedding-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(rgba(17, 15, 13, 0.65), rgba(17, 15, 13, 0.88)),
+                  url("cover.jpg") center / cover no-repeat;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #wedding-cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-box {
+      max-width: 430px;
+      width: 100%;
+      padding: 40px 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: rgba(17, 15, 13, 0.72);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .cover-tag {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .cover-title {
+      margin: 0 0 10px;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .cover-meta {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .cover-city {
+      margin: 0 0 28px;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .btn-gold {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #16130f;
+      background: var(--gold);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 18px 80px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      margin: 8px 0;
+      font-size: 36px;
+      color: var(--gold);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 26px;
+      color: var(--gold);
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 20px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .program-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .program-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(216, 185, 130, 0.16);
+    }
+
+    /* معرض 5 صور */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery img:hover { transform: scale(1.02); }
+
+    /* نماذج تأكيد الحضور والتهاني */
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #120f0d;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .status-msg {
+      text-align: center;
+      color: var(--gold);
+      min-height: 24px;
+      margin-top: 8px;
+    }
+
+    .guestbook-list {
+      max-width: 540px;
+      margin: 18px auto 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .wish-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(216, 185, 130, 0.2);
+    }
+
+    /* نافذة تكبير الصورة */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      padding: 20px;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- غلاف الدخول -->
+  <div id="wedding-cover">
+    <div class="cover-box">
+      <p class="cover-tag">دعوة زفاف</p>
+      <h1 class="cover-title">ياسين &amp; فاطمة</h1>
+      <p class="cover-meta">السبت 23 مارس 2030</p>
+      <p class="cover-city">باريس، فرنسا</p>
+      <button id="open-invitation-btn" class="btn-gold" type="button">افتح الدعوة</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <p class="cover-tag">نتشرف بدعوتكم لمشاركتنا فرحتنا</p>
+      <h1>ياسين وفاطمة</h1>
+      <p style="margin: 0; color: var(--muted);">السبت 23 مارس 2030 • باريس، فرنسا</p>
+
+      <div class="countdown" aria-label="العد التنازلي">
+        <div class="time-box"><strong id="days">0</strong><span>أيام</span></div>
+        <div class="time-box"><strong id="hours">0</strong><span>ساعات</span></div>
+        <div class="time-box"><strong id="minutes">0</strong><span>دقائق</span></div>
+        <div class="time-box"><strong id="seconds">0</strong><span>ثوانٍ</span></div>
+      </div>
+    </header>
+
+    <!-- معرض 5 صور -->
+    <section class="card">
+      <h2>لقطات من قصتنا</h2>
+      <div class="gallery">
+        <img src="photo1.jpg" alt="صورة 1" onclick="openLightbox(this.src)" />
+        <img src="photo2.jpg" alt="صورة 2" onclick="openLightbox(this.src)" />
+        <img src="photo3.jpg" alt="صورة 3" onclick="openLightbox(this.src)" />
+        <img src="photo4.jpg" alt="صورة 4" onclick="openLightbox(this.src)" />
+        <img src="photo5.jpg" alt="صورة 5" onclick="openLightbox(this.src)" />
+      </div>
+    </section>
+
+    <!-- برنامج اليوم -->
+    <section class="card">
+      <h2>برنامج الحفل</h2>
+      <ul class="program-list">
+        <li><span>استقبال الضيوف</span><strong>17:00</strong></li>
+        <li><span>مراسم عقد القران والزفاف</span><strong>18:30</strong></li>
+        <li><span>العشاء والاحتفال</span><strong>20:30</strong></li>
+      </ul>
+    </section>
+
+    <!-- تأكيد الحضور -->
+    <section class="card">
+      <h2>تأكيد الحضور</h2>
+      <form id="rsvp-form">
+        <input type="text" id="rsvp-name" placeholder="الاسم الكامل" required />
+        <select id="rsvp-status">
+          <option value="سأحضر بكل سرور">سأحضر بكل سرور</option>
+          <option value="أعتذر، لن أتمكن من الحضور">أعتذر، لن أتمكن من الحضور</option>
+        </select>
+        <input type="number" id="rsvp-guests" min="1" max="10" value="1" placeholder="عدد المرافقين" />
+        <button class="btn-gold" type="submit">إرسال التأكيد</button>
+      </form>
+      <div id="rsvp-msg" class="status-msg"></div>
+    </section>
+
+    <!-- دفتر التهاني -->
+    <section class="card">
+      <h2>دفتر التهاني</h2>
+      <form id="wish-form">
+        <input type="text" id="wish-name" placeholder="اسمك" required />
+        <textarea id="wish-text" rows="3" placeholder="اكتب تهنئة لياسين وفاطمة..." required></textarea>
+        <button class="btn-gold" type="submit">إضافة التهنئة</button>
+      </form>
+      <div id="guestbook-list" class="guestbook-list"></div>
+    </section>
+  </main>
+
+  <!-- نافذة عرض الصورة المكبرة -->
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="معاينة الصورة" />
+  </div>
+
+  <script>
+    // فتح الدعوة وإخفاء الغلاف
+    document.getElementById("open-invitation-btn").addEventListener("click", () => {
+      const cover = document.getElementById("wedding-cover");
+      cover.classList.add("hidden");
+      setTimeout(() => cover.remove(), 550);
+    });
+
+    // العد التنازلي: 23 مارس 2030
+    const targetDate = new Date("2030-03-23T17:00:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // تكبير الصور
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    // تأكيد الحضور
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rsvp-name").value.trim();
+      const status = document.getElementById("rsvp-status").value;
+      const guests = document.getElementById("rsvp-guests").value;
+      document.getElementById("rsvp-msg").textContent =
+        `شكراً ${name} — تم تسجيل ردك (${status}، العدد: ${guests}).`;
+      e.target.reset();
+    });
+
+    // دفتر التهاني (محلي في المتصفح)
+    const STORAGE_KEY = "yacin_fatima_wishes_2030";
+    const listEl = document.getElementById("guestbook-list");
+
+    function renderWishes() {
+      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      listEl.innerHTML = wishes.map(w => `
+        <div class="wish-item">
+          <strong>${w.name}</strong>
+          <p style="margin: 4px 0 0; color: var(--muted);">${w.text}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("wish-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("wish-name").value.trim();
+      const text = document.getElementById("wish-text").value.trim();
+      const wishes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      wishes.unshift({ name, text });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+      renderWishes();
+      e.target.reset();
+    });
+    renderWishes();
+  </script>
+</body>
+</html>
